@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>메디온 | 건강정보 워크스페이스</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=green-background-3">
+</head>
+<body>
+  <a class="skip" href="#workspace">본문으로 이동</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">✚</span><span>메디온<small>MEDION</small></span></div>
+      <nav aria-label="주 메뉴">
+        <button type="button" data-page="home" class="active">홈</button>
+        <button type="button" data-page="info">질환 정보</button>
+        <button type="button" data-page="ask">질문하기</button>
+        <button type="button" data-page="record">진료 기록</button>
+      </nav>
+    </div>
+  </header>
+  <main id="workspace">
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> HEALTH INFORMATION WORKSPACE</div>
+          <h1>건강 정보를<br><em>이해하기 쉽게.</em></h1>
+          <p>질환 정보를 찾아보고, 궁금한 내용을 확인하고,<br class="desktop"> 진료 설명을 한곳에 정리하세요.</p>
+          <div class="actions"><button class="primary" data-go="info">질환 정보 탐색 <span aria-hidden="true">↗</span></button><button class="secondary" data-go="ask">질문하기</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 310" fill="none">
+            <defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#a6e4d2" stop-opacity=".35"/></linearGradient></defs>
+            <circle cx="218" cy="151" r="125" stroke="#91c9b7" stroke-opacity=".35"/>
+            <circle cx="218" cy="151" r="102" stroke="#91c9b7" stroke-opacity=".45" stroke-dasharray="3 7"/>
+            <g transform="rotate(-9 210 150)">
+              <rect x="126" y="48" width="172" height="218" rx="23" fill="url(#glass)" stroke="#d0f4e8" stroke-width="2"/>
+              <rect x="145" y="70" width="44" height="44" rx="13" fill="#278b78"/>
+              <path d="M167 80v24m-12-12h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+              <path d="M148 190h125m-125 17h94m-94 17h67" stroke="#489b88" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+              <path d="M147 153h24l12-22 18 40 16-29 9 11h48" stroke="#116b58" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+            </g>
+            <circle cx="320" cy="82" r="8" fill="#a0e1cc"/><circle cx="105" cy="230" r="5" fill="#e3fff3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="section-head"><div><div class="kicker">QUICK ACCESS</div><h2>어떤 기능이 필요하신가요?</h2></div><span class="muted">메디온 주요 기능</span></div>
+      <div class="feature-grid">
+        <button class="feature" data-go="info"><span class="icon">▤</span><strong>질환 정보</strong><span>증상과 생활 관리 정보를 출처와 함께 확인해요.</span><b>정보 보기 →</b></button>
+        <button class="feature" data-go="ask"><span class="icon">✦</span><strong>질문 도우미</strong><span>등록된 건강정보에서 궁금한 내용을 찾아요.</span><b>질문하기 →</b></button>
+        <button class="feature" data-go="record"><span class="icon">✎</span><strong>진료 기록</strong><span>진료 설명을 적고 핵심 내용을 분류해요.</span><b>기록 관리 →</b></button>
+      </div>
+      <div class="notice"><strong>안전 안내</strong><span>메디온은 교육용 정보 서비스입니다. 응급 상황에는 119에 연락하세요.</span></div>
+    </section>
+    <section id="info" class="page" hidden>
+      <div class="page-head"><div class="kicker">KNOWLEDGE LIBRARY</div><h1>질환 정보</h1><p>질환명이나 증상으로 검색하고 근거 자료를 확인하세요.</p></div>
+      <div class="library">
+        <aside class="panel"><label for="search">질환·증상 검색</label><input id="search" type="search" placeholder="예: 장염, 감기, 목 통증"><div id="categories" class="chips"></div><div class="list-label" id="resultCount" role="status"></div><ul id="list"></ul></aside>
+        <article id="detail" class="panel"></article>
+      </div>
+    </section>
+    <section id="ask" class="page" hidden>
+      <div class="page-head"><div class="kicker">HEALTH ASSISTANT</div><h1>질문 도우미</h1><p>등록된 자료에서 관련 정보를 찾아 안내합니다.</p></div>
+      <div class="panel chat-panel">
+        <div class="notice compact"><strong>이용 안내</strong><span>기본 답변은 이 기기에서 자료를 검색합니다. 개인별 진단이나 처방은 제공하지 않습니다.</span></div>
+        <div class="health-profile"><strong>나의 건강정보</strong><div id="myConditions" class="chips" aria-live="polite"></div><p class="muted">“내가 고혈압이 있어”처럼 알려주세요. 이 페이지를 사용하는 동안만 기억하며, × 버튼으로 지울 수 있어요.</p></div>
+        <label class="remote-consent"><input type="checkbox" id="remoteConsent"> 외부 AI 답변 사용에 동의합니다. 질문과 나의 건강정보에 등록된 질환이 Google 서비스로 전송됩니다. 이름이나 연락처는 입력하지 마세요.</label>
+        <p id="aiStatus" class="muted" role="status">답변 방식 · 등록된 자료 검색. 외부 AI를 사용하려면 위 항목을 체크하세요.</p>
+        <div id="examples" class="chips"><button>고혈압 증상이 뭐야?</button><button>당뇨병 관리 방법</button><button>저혈당 주의사항</button></div>
+        <div id="chat" aria-live="polite"></div>
+        <form id="askForm"><input id="question" aria-label="질문 입력" placeholder="질환 이름과 궁금한 내용을 입력하세요" maxlength="300" required><button class="primary" type="submit">보내기</button></form>
+      </div>
+    </section>
+    <section id="record" class="page" hidden>
+      <div class="page-head"><div class="kicker">VISIT NOTES</div><h1>진료 기록</h1><p>진료 설명을 정리하세요. 시연에는 가상의 정보만 사용하세요.</p></div>
+      <div class="record-layout">
+        <form id="recordForm" class="panel">
+          <h2>새 기록 작성</h2>
+          <label for="title">제목</label><input id="title" placeholder="예: 가상 진료 설명" maxlength="100" required>
+          <label for="content">내용</label><textarea id="content" rows="7" maxlength="10000" placeholder="설명 내용을 입력하세요" required></textarea>
+          <div class="agreements"><label><input type="checkbox" id="voiceAgree"> 음성 인식 시 브라우저 제공업체에 음성이 전송될 수 있음을 확인했고 상대방의 동의를 받았습니다.</label><label><input type="checkbox" id="agree" required> 이 브라우저에 기록을 저장하는 데 동의합니다.</label></div>
+          <div class="actions"><button type="button" id="voiceButton" class="secondary">말하기 시작</button><button type="submit" id="saveButton" class="primary">저장</button><button type="button" id="cancelEdit" hidden>수정 취소</button></div>
+          <p id="voiceStatus" role="status" class="muted"></p>
+        </form>
+        <div><h2>저장된 기록</h2><p class="muted">중요한 기록은 상단에 고정하세요. 각 그룹 안에서 드래그하거나 위·아래 버튼과 순서 선택으로 배치를 바꾸세요.</p><p id="status" role="status" class="muted"></p><div id="records"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>메디온 · 건강 교육용 정보 서비스 <span>의료적 판단은 의료 전문가와 상담하세요.</span></footer>
+  <script src="assets/js/data/data.js?v=tone-2"></script>
+  <script src="assets/js/data/additional-data.js"></script>
+  <script src="assets/js/data/common-data.js"></script>
+  <script src="assets/js/data/cold-data.js"></script>
+  <script src="assets/js/data/clinical-data.js"></script>
+  <script src="assets/js/app.js?v=helpful-fallback-1"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ai.js?v=helpful-fallback-1"></script>
+  <script src="assets/js/record.js?v=ordering-2"></script>
+  <script src="assets/js/summary.js"></script>
+  <script src="assets/js/voice.js"></script>
+</body>
+</html>
