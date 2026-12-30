@@ -1,0 +1,13 @@
+#record { max-width: 960px; margin: 0 auto; padding: 16px; }
+textarea {
+  width: 100%; padding: 12px 16px; font: inherit; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+#record input[type="checkbox"] { width: auto; margin: 0 6px 0 0; }
+#record label { display: block; }
+#voiceButton { margin-top: 8px; }
+#saveButton { display: block; margin-top: 8px; background: var(--main); color: var(--on-main); }
+.record { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.record h3 { margin: 0; }
+.record p { white-space: pre-line; }
+.record button { margin-right: 8px; }
