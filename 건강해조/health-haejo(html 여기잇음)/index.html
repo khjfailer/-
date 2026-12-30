@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>건강해조</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>건강해조</h1>
+    <p>헷갈리는 간호 정보를 쉽게 확인하세요.</p>
+  </header>
+
+  <nav>
+    <button type="button" data-page="info" class="active">질환 정보</button>
+    <button type="button" data-page="ask">질문하기</button>
+  </nav>
+
+  <main id="info">
+    <section>
+      <label for="search">질환 이름이나 증상 검색</label>
+      <input id="search" type="search" placeholder="예: 고혈압, 어지러움">
+      <div id="categories"></div>
+      <ul id="list"></ul>
+    </section>
+    <article id="detail">
+      <p>목록에서 질환을 선택해 주세요.</p>
+    </article>
+  </main>
+
+  <section id="ask" hidden>
+    <p>등록된 자료에서 답을 찾는 자주 묻는 질문 도우미입니다. (AI가 아닙니다)</p>
+    <div id="examples">
+      <button type="button">고혈압 증상이 뭐야?</button>
+      <button type="button">당뇨병 관리 방법 알려줘</button>
+      <button type="button">저혈당이 오면 어떻게 해?</button>
+    </div>
+    <div id="chat" aria-live="polite"></div>
+    <form id="askForm">
+      <input id="question" aria-label="질문 입력" placeholder="질환 이름을 넣어 질문하세요" autocomplete="off">
+      <button type="submit">질문</button>
+    </form>
+  </section>
+
+  <footer>
+    참고용 건강 교육 정보이며 진단이나 치료를 대신하지 않습니다.
+    응급 상황에는 119에 연락하세요.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="faq.js"></script>
+</body>
+</html>
